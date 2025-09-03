@@ -2,36 +2,43 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 
 public class HomePage {
 
-private WebDriver driver;
-	
-	private By uname=By.id("username");
-	private	By pword=By.id("password");
-	private	By login= By.id("submit");
-	private By successMessage = By.tagName("h1");
-	private By errorMessage = By.id("error");
+	private WebDriver driver;
 
-	public HomePage (WebDriver driver) {
-	this.driver = driver;
-	}
-	
-	
-	public void enterUN(String UN) {
-		driver.findElement(uname).sendKeys(UN);
-		
-	}
+    // Locators
+    private By usernameField = By.id("username");
+    private By passwordField = By.id("password");
+    private By loginButton   = By.id("submit");
+    private By errorMessage  = By.id("error");
 
-	public void enterPWD(String pwd) {
-		driver.findElement(uname).sendKeys(pwd);
-		
-	}
+    public HomePage(WebDriver driver) {
+        this.driver = driver;
+    }
 
-	public void clickSubmit(String UN) {
-		driver.findElement(login).click();
-		
-	}
-	
-	
+    public void setUsername(String username) {
+        WebElement userField = driver.findElement(usernameField);
+        userField.clear();
+        userField.sendKeys(username);
+    }
+
+    public void setPassword(String password) {
+        WebElement passField = driver.findElement(passwordField);
+        passField.clear();
+        passField.sendKeys(password);
+    }
+
+    public void clickLogin() {
+        driver.findElement(loginButton).click();
+    }
+
+    public String getErrorMessage() {
+        try {
+            return driver.findElement(errorMessage).getText();
+        } catch (Exception e) {
+            return null;
+        }
+    }
 }

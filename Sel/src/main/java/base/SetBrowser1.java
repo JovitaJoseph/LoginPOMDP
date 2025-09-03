@@ -12,22 +12,22 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 public class SetBrowser1 {
 
 
-public WebDriver driver;
+protected WebDriver driver;
 
 @BeforeMethod
-public void getDriverInstance() {
-driver = new ChromeDriver();
+public void getDriverInstance2() {
 WebDriverManager.chromedriver().setup();
+driver = new ChromeDriver();
 driver.manage().window().maximize();
 driver.manage().deleteAllCookies();
 driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
 driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-driver.get("https://practicetestautomation.com/practice/");
+driver.get("https://practicetestautomation.com/practice-test-login/");
 }
 
 
 @AfterMethod
-public void closeBrowser() {
+public void closeBrowser2() {
 	if (driver !=null) {
 		driver.quit();
 	}
